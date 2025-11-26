@@ -1,0 +1,21 @@
+/* /ui/export-gpt/export-gpt.css */
+.gpt-log {
+  background: #0e141b;
+  border: 1px solid #1f2b3b;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 12px;
+  max-height: 260px;
+  overflow-y: auto;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #b7c1d1;
+  white-space: pre-wrap;
+}
+.gpt-log .ok    { color: #6ce5ad; }
+.gpt-log .warn  { color: #ffc66d; }
+.gpt-log .err   { color: #ff6e6e; }
+.gpt-log .muted { color: #7f8aa3; }
+.gpt-actions {
+  display: flex; gap: 8px; align-items: center; margin-top: 10px;
+}
+.gpt-actions .btn[disabled] { opacity: .6; cursor: not-allowed; }
