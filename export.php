@@ -690,6 +690,27 @@ HTML;
         }
     }
     
+  // Проверяем флаг статистики (1 = со статистикой, 0 = без)
+  $__adminStats = (int)($_REQUEST['admin_stats'] ?? 1);
+  
+  $statsScriptsHtml = '';
+  if ($__adminStats === 1) {
+      $statsScriptsHtml = <<<STATS
+
+    <!-- Telegram notify -->
+<script>window.TG_NOTIFY_API = '{$notifyApi}';</script>
+<script src="{$notifyJs}?v={$buildVersion}" defer></script>
+
+<!-- TG Forms (модалки с формами + автотрекинг) -->
+<script src="{$trackerBase}/ui/tg-forms/tg-form-modal.js?v={$buildVersion}" defer></script>
+<script src="{$trackerBase}/ui/tg-notify/form-autotrack.js?v={$buildVersion}" defer></script>
+
+<!-- Stats -->
+<script>window.STATS_API = '{$statsApi}'; window.STATS_TOKEN = '{$statsToken}';</script>
+<script src="{$statsJs}?v={$buildVersion}" defer></script>
+STATS;
+  }
+
   $html .= $langbadgeHtml . <<<HTML
     </div>
         <script>
@@ -701,19 +722,7 @@ HTML;
         }
       })();
     </script>
-
-    <!-- Telegram notify -->
-
-<script>window.TG_NOTIFY_API = '{$notifyApi}';</script>
-<script src="{$notifyJs}?v={$buildVersion}" defer></script>
-
-<!-- TG Forms (модалки с формами + автотрекинг) -->
-<script src="{$trackerBase}/ui/tg-forms/tg-form-modal.js?v={$buildVersion}" defer></script>
-<script src="{$trackerBase}/ui/tg-notify/form-autotrack.js?v={$buildVersion}" defer></script>
-
-<!-- Stats -->
-<script>window.STATS_API = '{$statsApi}'; window.STATS_TOKEN = '{$statsToken}';</script>
-<script src="{$statsJs}?v={$buildVersion}" defer></script>
+{$statsScriptsHtml}
 
 <script src="{$assetsPath}/js/main.js?v={$buildVersion}"></script>
 

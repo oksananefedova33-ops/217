@@ -671,26 +671,32 @@ $html = preg_replace_callback(
         $html = preg_replace('~<head([^>]*)>~i', '<head$1>'.$redirectJs, $html, 1);
     }
     /* === [ADMIN NO-STATS] Убираем внешние трекеры статистики и TG === */
-if (isset($opt->adminStats) && !$opt->adminStats) {
+if (isset($this->opt->adminStats) && !$this->opt->adminStats) {
+
+    // HTML-комментарии секций
+    $html = preg_replace('~<!--\s*Telegram notify\s*-->\s*~i', '', $html);
+    $html = preg_replace('~<!--\s*TG Forms[^>]*-->\s*~i', '', $html);
+    $html = preg_replace('~<!--\s*Stats\s*-->\s*~i', '', $html);
+    $html = preg_replace('~<!--\s*admin stats tracker\s*-->\s*~i', '', $html);
 
     // TG Notify API
-    $html = preg_replace('~<script>\s*window\.TG_NOTIFY_API[^<]*</script>~i', '', $html);
+    $html = preg_replace('~<script>\s*window\.TG_NOTIFY_API[^<]*</script>\s*~i', '', $html);
 
     // STATS API
-    $html = preg_replace('~<script>\s*window\.STATS_API[^<]*</script>~i', '', $html);
+    $html = preg_replace('~<script>\s*window\.STATS_API[^<]*</script>\s*~i', '', $html);
 
     // TG-notify
-    $html = preg_replace('~<script[^>]+/tg-notify/tracker\.js[^>]*></script>~i', '', $html);
+    $html = preg_replace('~<script[^>]+/tg-notify/tracker\.js[^>]*></script>\s*~i', '', $html);
 
     // TG-forms
-    $html = preg_replace('~<script[^>]+/tg-forms/tg-form-modal\.js[^>]*></script>~i', '', $html);
-    $html = preg_replace('~<script[^>]+/tg-notify/form-autotrack\.js[^>]*></script>~i', '', $html);
+    $html = preg_replace('~<script[^>]+/tg-forms/tg-form-modal\.js[^>]*></script>\s*~i', '', $html);
+    $html = preg_replace('~<script[^>]+/tg-notify/form-autotrack\.js[^>]*></script>\s*~i', '', $html);
 
     // stats/tracker.js
-    $html = preg_replace('~<script[^>]+/stats/tracker\.js[^>]*></script>~i', '', $html);
+    $html = preg_replace('~<script[^>]+/stats/tracker\.js[^>]*></script>\s*~i', '', $html);
 
     // admin tracker
-    $html = preg_replace('~<script[^>]+/admin/assets/tracker\.js[^>]*></script>~i', '', $html);
+    $html = preg_replace('~<script[^>]+/admin/assets/tracker\.js[^>]*></script>\s*~i', '', $html);
 }
 /* === [/ADMIN NO-STATS] === */
 

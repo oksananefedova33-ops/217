@@ -133,7 +133,8 @@ goClone.textContent = 'Начать сборку';
           with_admin: params.with_admin,
           admin_dir: params.admin_dir,
           admin_login: params.admin_login,
-          admin_password: params.admin_password
+          admin_password: params.admin_password,
+          admin_stats: params.admin_stats
         });
 
         iframe.src = '/editor/export.php?' + qs.toString();
@@ -166,6 +167,10 @@ goClone.textContent = 'Начать сборку';
         const adminDir = (ctx.querySelector('input[name="admin_dir"]')?.value || '').trim();
         const adminLogin = (ctx.querySelector('input[name="admin_login"]')?.value || '').trim();
         const adminPassword = ctx.querySelector('input[name="admin_password"]')?.value || '';
+        
+        // Галочка "без статистики"
+        const noStatsCheckbox = ctx.querySelector('#expAdminNoStats');
+        const adminStats = (!noStatsCheckbox || !noStatsCheckbox.checked) ? '1' : '0';
 
         return {
           domain: d,
@@ -182,7 +187,8 @@ goClone.textContent = 'Начать сборку';
           with_admin: withAdmin,
           admin_dir: adminDir,
           admin_login: adminLogin,
-          admin_password: adminPassword
+          admin_password: adminPassword,
+          admin_stats: adminStats
         };
       }
 
